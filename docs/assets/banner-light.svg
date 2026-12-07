@@ -1,0 +1,113 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 320" width="1200" height="320" role="img" aria-label="hoshi-build — Deterministic Go and npm Build, Verification, and Dev CLI">
+  <defs>
+    <linearGradient id="light-plate" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#f8f9fa" />
+      <stop offset="65%" stop-color="#f1f3f5" />
+      <stop offset="100%" stop-color="#e8ecef" />
+    </linearGradient>
+    <pattern id="grid-light" width="24" height="24" patternUnits="userSpaceOnUse">
+      <path d="M 24 0 L 0 0 0 24" fill="none" stroke="#1a2028" stroke-opacity="0.055" stroke-width="1" />
+    </pattern>
+    <linearGradient id="amber-bar-l" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#f59e0b" />
+      <stop offset="100%" stop-color="#d97706" />
+    </linearGradient>
+    <clipPath id="banner-clip-light">
+      <polygon points="18,0 1182,0 1200,18 1200,302 1182,320 18,320 0,302 0,18" />
+    </clipPath>
+  </defs>
+
+  <g clip-path="url(#banner-clip-light)">
+    <!-- Swiss technical blueprint off-white plate -->
+    <rect width="1200" height="320" fill="url(#light-plate)" />
+    <rect width="1200" height="320" fill="url(#grid-light)" />
+
+    <!-- Top industrial signal stripe -->
+    <rect x="0" y="0" width="1200" height="4" fill="#cbd3dc" />
+    <rect x="0" y="0" width="280" height="4" fill="url(#amber-bar-l)" />
+
+    <!-- Left chamfered icon plate -->
+    <g transform="translate(52 64) scale(0.375)">
+      <polygon points="104,24 408,24 488,104 488,408 408,488 104,488 24,408 24,104" fill="#14181d" stroke="#363f4a" stroke-width="6" />
+      <polygon points="116,44 396,44 468,116 468,396 396,468 116,468 44,396 44,116" fill="none" stroke="#ffffff" stroke-opacity="0.1" stroke-width="2" />
+      <polygon points="152,128 196,128 196,360 172,384 128,384 128,152" fill="#f3f6f9" />
+      <polygon points="316,128 360,128 384,152 384,384 340,384 316,360" fill="#f3f6f9" />
+      <polygon points="196,226 286,226 316,256 286,286 196,286" fill="url(#amber-bar-l)" />
+      <rect x="214" y="249" width="44" height="14" fill="#14181d" />
+      <g transform="translate(362 362)">
+        <polygon points="14,0 56,0 70,14 70,56 56,70 14,70 0,56 0,14" fill="#0d1114" stroke="#10b981" stroke-width="5" />
+        <path d="M19 36l11 11 22-24" fill="none" stroke="#10b981" stroke-width="7.5" stroke-linecap="square" />
+      </g>
+    </g>
+
+    <!-- Primary Title & Engineering Spec Block -->
+    <g transform="translate(274 68)">
+      <!-- Prompt tag -->
+      <rect x="0" y="0" width="224" height="24" fill="#ffffff" stroke="#cbd3dc" stroke-width="1" />
+      <rect x="0" y="0" width="6" height="24" fill="#d97706" />
+      <text x="16" y="16" font-family="ui-monospace, 'Cascadia Code', 'JetBrains Mono', Consolas, monospace" font-size="11.5" font-weight="700" letter-spacing="1.2" fill="#b45309">DETERMINISTIC BUILD CLI</text>
+
+      <!-- Monospace wordmark -->
+      <text x="0" y="88" font-family="ui-monospace, 'Cascadia Code', 'JetBrains Mono', Consolas, monospace" font-size="60" font-weight="700" letter-spacing="-1.5" fill="#11151a">hoshi-build</text>
+
+      <!-- Concise technical subtitle -->
+      <text x="2" y="122" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', 'Noto Sans TC', sans-serif" font-size="16" fill="#47525e">
+        Deterministic Go &amp; npm build, test, provenance, and dev CLI.
+      </text>
+
+      <!-- Hard-edged spec strip -->
+      <g transform="translate(0 146)" font-family="ui-monospace, 'Cascadia Code', Consolas, monospace" font-size="12" font-weight="700">
+        <rect x="0" y="0" width="136" height="28" fill="#ffffff" stroke="#b9c3ce" />
+        <text x="68" y="18" text-anchor="middle" fill="#b45309">CGO_ENABLED=0</text>
+
+        <rect x="146" y="0" width="114" height="28" fill="#ffffff" stroke="#b9c3ce" />
+        <text x="203" y="18" text-anchor="middle" fill="#0e7490">-trimpath</text>
+
+        <rect x="270" y="0" width="142" height="28" fill="#ffffff" stroke="#b9c3ce" />
+        <text x="341" y="18" text-anchor="middle" fill="#1e242c">.release.json</text>
+
+        <rect x="422" y="0" width="126" height="28" fill="#ecfdf5" stroke="#059669" stroke-opacity="0.5" />
+        <text x="485" y="18" text-anchor="middle" fill="#047857">✓ SHA-256</text>
+      </g>
+    </g>
+
+    <!-- Vertical divider before right spec sheet -->
+    <line x1="870" y1="36" x2="870" y2="284" stroke="#c7d0d9" stroke-width="1.5" stroke-dasharray="4 4" />
+
+    <!-- Right-side Swiss Engineering Spec Plate -->
+    <g transform="translate(896 48)" font-family="ui-monospace, 'Cascadia Code', Consolas, monospace">
+      <rect x="0" y="0" width="260" height="224" fill="#ffffff" stroke="#c3ccd6" stroke-width="1" />
+      <rect x="0" y="0" width="260" height="28" fill="#14181d" />
+      <text x="14" y="18" font-size="11" font-weight="700" letter-spacing="1.4" fill="#f1f5f9">BUILD CONTRACT</text>
+      <circle cx="242" cy="14" r="4" fill="#10b981" />
+
+      <g font-size="11.5" transform="translate(14 52)">
+        <text x="0" y="0" fill="#64707d">CONFIG</text>
+        <text x="86" y="0" font-weight="600" fill="#11151a">.hoshi-build.yaml</text>
+
+        <line x1="0" y1="14" x2="232" y2="14" stroke="#e5e9ee" />
+
+        <text x="0" y="34" fill="#64707d">TYPES</text>
+        <text x="86" y="34" font-weight="600" fill="#b45309">go · go-npm · npm</text>
+
+        <line x1="0" y1="48" x2="232" y2="48" stroke="#e5e9ee" />
+
+        <text x="0" y="68" fill="#64707d">VERIFY</text>
+        <text x="86" y="68" font-weight="600" fill="#047857">PT_INTERP · VCS</text>
+
+        <line x1="0" y1="82" x2="232" y2="82" stroke="#e5e9ee" />
+
+        <text x="0" y="102" fill="#64707d">TARGETS</text>
+        <text x="86" y="102" font-weight="600" fill="#1e242c">linux darwin win</text>
+
+        <line x1="0" y1="116" x2="232" y2="116" stroke="#e5e9ee" />
+
+        <text x="0" y="138" font-weight="700" fill="#0e7490">→</text>
+        <text x="18" y="138" font-weight="600" fill="#11151a">hoshi test &amp;&amp; hoshi build</text>
+      </g>
+    </g>
+  </g>
+
+  <!-- Crisp chamfered outer frame -->
+  <polygon points="18,0.5 1182,0.5 1199.5,18 1199.5,302 1182,319.5 18,319.5 0.5,302 0.5,18" fill="none" stroke="#b9c3ce" stroke-width="1.2" />
+</svg>
