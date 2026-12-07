@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" role="img" aria-label="hoshi-build brand icon">
+  <defs>
+    <linearGradient id="plate-bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#1d2228" />
+      <stop offset="55%" stop-color="#13161a" />
+      <stop offset="100%" stop-color="#0b0d10" />
+    </linearGradient>
+    <linearGradient id="steel-rim" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#586370" />
+      <stop offset="50%" stop-color="#2c333c" />
+      <stop offset="100%" stop-color="#454e59" />
+    </linearGradient>
+    <linearGradient id="titanium" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#f5f7fa" />
+      <stop offset="100%" stop-color="#cbd3dc" />
+    </linearGradient>
+    <linearGradient id="forge-amber" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#fbbf24" />
+      <stop offset="100%" stop-color="#d97706" />
+    </linearGradient>
+    <clipPath id="oct-clip">
+      <polygon points="104,24 408,24 488,104 488,408 408,488 104,488 24,408 24,104" />
+    </clipPath>
+  </defs>
+
+  <!-- Chamfered octagonal steel plate -->
+  <g clip-path="url(#oct-clip)">
+    <rect x="24" y="24" width="464" height="464" fill="url(#plate-bg)" />
+    <!-- Subtle engineering drafting grid -->
+    <g stroke="#ffffff" stroke-opacity="0.045" stroke-width="1">
+      <path d="M96 24v464M160 24v464M224 24v464M288 24v464M352 24v464M416 24v464" />
+      <path d="M24 96h464M24 160h464M24 224h464M24 288h464M24 352h464M24 416h464" />
+    </g>
+    <!-- Top-left machined bevel sheen -->
+    <polygon points="24,104 104,24 408,24 388,44 114,44 44,114" fill="#ffffff" fill-opacity="0.06" />
+  </g>
+
+  <!-- Outer chamfered border & inner precision tolerance line -->
+  <polygon points="104,24 408,24 488,104 488,408 408,488 104,488 24,408 24,104" fill="none" stroke="url(#steel-rim)" stroke-width="5" />
+  <polygon points="116,44 396,44 468,116 468,396 396,468 116,468 44,396 44,116" fill="none" stroke="#ffffff" stroke-opacity="0.09" stroke-width="1.5" />
+
+  <!-- Corner calibration ticks -->
+  <g stroke="#6e7a86" stroke-width="2.5" stroke-linecap="square">
+    <path d="M256 44v16M256 452v16M44 256h16M452 256h16" />
+    <rect x="114" y="64" width="14" height="4" fill="#22d3ee" stroke="none" />
+    <rect x="134" y="64" width="6" height="4" fill="#6e7a86" stroke="none" />
+  </g>
+
+  <!-- Architectural chamfered monolith "H" with deterministic forge bridge -->
+  <g>
+    <!-- Left machined column (true 45-degree chamfers) -->
+    <polygon points="152,128 196,128 196,360 172,384 128,384 128,152" fill="url(#titanium)" />
+
+    <!-- Right machined column (true 45-degree chamfers) -->
+    <polygon points="316,128 360,128 384,152 384,384 340,384 316,360" fill="url(#titanium)" />
+
+    <!-- Signal-amber deterministic crossbar + directional build chevron -->
+    <polygon points="196,226 286,226 316,256 286,286 196,286" fill="url(#forge-amber)" />
+    <!-- Precision dark slot inside crossbar -->
+    <rect x="214" y="249" width="44" height="14" fill="#13161a" />
+  </g>
+
+  <!-- Deterministic SHA-256 verified stamp badge (bottom-right chamfer) -->
+  <g transform="translate(362 362)">
+    <polygon points="14,0 56,0 70,14 70,56 56,70 14,70 0,56 0,14" fill="#0d1114" stroke="#10b981" stroke-width="3.5" />
+    <path d="M19 36l11 11 22-24" fill="none" stroke="#10b981" stroke-width="6.5" stroke-linecap="square" stroke-linejoin="miter" />
+  </g>
+
+  <!-- Subtle bottom-left status register bar -->
+  <g transform="translate(114 430)">
+    <rect x="0" y="0" width="54" height="6" fill="#f59e0b" />
+    <rect x="64" y="0" width="24" height="6" fill="#3a4149" />
+    <rect x="96" y="0" width="12" height="6" fill="#3a4149" />
+  </g>
+</svg>
