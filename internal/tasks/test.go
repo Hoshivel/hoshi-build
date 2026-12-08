@@ -19,16 +19,17 @@ import (
 
 // TestOptions are the per-invocation overrides for `hoshi test`.
 type TestOptions struct {
-	Race     bool // -race, forced on
-	NoRace   bool // -no-race, forced off
-	Short    bool
-	Verbose  bool
-	NoLint   bool
-	Run      string
-	Packages string
-	Count    int
-	OnlyGo   bool
-	OnlyNpm  bool
+	Race         bool // -race, forced on
+	NoRace       bool // -no-race, forced off
+	Short        bool
+	Verbose      bool
+	NoLint       bool
+	Run          string
+	Packages     string
+	Count        int
+	CoverProfile string
+	OnlyGo       bool
+	OnlyNpm      bool
 }
 
 // step is one thing that ran, for the summary.
@@ -200,6 +201,13 @@ func goTest(ctx context.Context, c *config.Config, p *ui.Printer, r run.Runner, 
 	}
 	if opts.Run != "" {
 		args = append(args, "-run", opts.Run)
+	}
+	if opts.CoverProfile != "" {
+		coverPath := opts.CoverProfile
+		if !filepath.IsAbs(coverPath) && c.Go.Dir != "" && filepath.Clean(c.Go.Dir) != "." {
+			coverPath = filepath.Join(c.Root, filepath.FromSlash(coverPath))
+		}
+		args = append(args, "-covermode=atomic", "-coverprofile", coverPath)
 	}
 	args = append(args, c.Test.Flags...)
 

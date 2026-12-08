@@ -49,10 +49,10 @@ jobs:
           # 遲早只有一個會被更新。
           go-version-file: go.mod
 
-      # 自舉其一：本工具測試它自己。
-      # gofmt -l → go vet → go build → go test -race，第一個失敗就停。
+      # 自舉其一：本工具測試它自己並同趟產出覆蓋率報告。
+      # gofmt -l → go vet → go build → go test -race -covermode=atomic -coverprofile=coverage.out，第一個失敗就停。
       - name: hoshi test
-        run: go run ./cmd/hoshi test
+        run: go run ./cmd/hoshi test -coverprofile=coverage.out
 
       # internal/dev 有平臺相依的檔案（proc_unix.go / proc_windows.go），兩邊都要
       # 編得過。這是編譯檢查、不產出任何要部署的東西，因此不是 §3 說的那種
@@ -83,24 +83,10 @@ jobs:
       - name: npm 安裝輸入（本機合成套件，不連 registry）
         run: python3 tools/dev-npm-inputs.py --hoshi dist/hoshi-linux-amd64 --output "${{ runner.temp }}/npm-inputs"
 
-      # **覆蓋率：量出來、報出來，不設下限。**
-      #
-      # 2026-08-21 之前**沒有任何倉庫量過**——十五個倉庫的 workflow 裡
-      # `-coverprofile` 一次都沒有出現。一個沒有人看過的數字不會自己變好，
-      # 但更要緊的是：**沒有量的時候，覆蓋率掉下去是沒有症狀的。**
-      #
-      # 刻意**不設下限**。當天量到的十個 Go 倉庫是 42.5%～81.6%，跨度太大，
-      # 一個統一的數字要嘛擋不住任何東西、要嘛讓兩個倉庫從第一天起就紅——
-      # 而一個永遠紅著的檢查等於沒有檢查。下限等使用者看過真實數字再定，
-      # 追蹤在 workspace `todo/CI-覆蓋率-把-CI-做得到的全部跑起來.md`。
-      #
-      # **這個數字不含環境相依的那幾層**（要真的資料庫／瀏覽器／服務的那些，
-      # 見同倉庫其他 workflow）。它量的是這個 job 裡跑得到的部分，
-      # 所以它會比「所有測試都跑起來」的覆蓋率低——不要把它讀成後者。
+      # **覆蓋率摘要**：使用上方 `hoshi test -coverprofile=coverage.out` 單趟產出的資料，不重跑測試。
       - name: 覆蓋率
         run: |
           set -euo pipefail
-          go test -count=1 -covermode=atomic -coverprofile=coverage.out ./...
           total=$(go tool cover -func=coverage.out | tail -1 | awk '{print $3}')
           echo "總覆蓋率：${total}"
           {
