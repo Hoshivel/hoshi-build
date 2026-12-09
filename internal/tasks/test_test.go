@@ -299,3 +299,57 @@ func TestMissingToolchainSaysWhatToInstall(t *testing.T) {
 		t.Fatalf("error = %v，預期是一句可照做的指示", err)
 	}
 }
+
+func TestCoverProfileUsesAtomicModeInSinglePass(t *testing.T) {
+	c := repo(t, "name: svc\ntype: go\n", nil)
+	r := raceRunner()
+
+	if err := Test(context.Background(), c, quiet(), r, TestOptions{CoverProfile: "coverage.out"}); err != nil {
+		t.Fatalf("Test() error = %v", err)
+	}
+	cmd, ok := r.find("go test")
+	if !ok {
+		t.Fatal("沒有跑 go test")
+	}
+	for _, want := range []string{"-race", "-covermode=atomic", "-coverprofile coverage.out"} {
+		if !strings.Contains(cmd.String(), want) {
+			t.Errorf("go test = %q，少了 %q", cmd, want)
+		}
+	}
+}
+
+func TestCoverProfileResolvesRelativePathAgainstRootForSubdirGo(t *testing.T) {
+	c := repo(t, "name: sr\ntype: go-npm\ngo:\n  dir: backend\nnpm:\n  dir: frontend\n",
+		map[string]string{"backend/go.mod": "module x\n", "frontend/package.json": `{"name":"f"}`})
+	r := raceRunner()
+
+	if err := Test(context.Background(), c, quiet(), r, TestOptions{OnlyGo: true, CoverProfile: "coverage.out"}); err != nil {
+		t.Fatalf("Test() error = %v", err)
+	}
+	cmd, ok := r.find("go test")
+	if !ok {
+		t.Fatal("沒有跑 go test")
+	}
+	wantPath := filepath.Join(c.Root, "coverage.out")
+	if !strings.Contains(cmd.String(), "-coverprofile "+wantPath) {
+		t.Errorf("go test = %q，子目錄 Go 的相對覆蓋率路徑應解析到 %q", cmd, wantPath)
+	}
+}
+
+func TestCoverProfilePreservesAbsolutePath(t *testing.T) {
+	c := repo(t, "name: sr\ntype: go-npm\ngo:\n  dir: backend\nnpm:\n  dir: frontend\n",
+		map[string]string{"backend/go.mod": "module x\n", "frontend/package.json": `{"name":"f"}`})
+	r := raceRunner()
+	abs := filepath.Join(t.TempDir(), "out.cov")
+
+	if err := Test(context.Background(), c, quiet(), r, TestOptions{OnlyGo: true, CoverProfile: abs}); err != nil {
+		t.Fatalf("Test() error = %v", err)
+	}
+	cmd, ok := r.find("go test")
+	if !ok {
+		t.Fatal("沒有跑 go test")
+	}
+	if !strings.Contains(cmd.String(), "-coverprofile "+abs) {
+		t.Errorf("go test = %q，絕對路徑不該被改寫，預期 %q", cmd, abs)
+	}
+}

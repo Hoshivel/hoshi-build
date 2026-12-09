@@ -96,6 +96,7 @@ build：
 test：
   -race / -no-race   強制開啟 / 關閉競態偵測（預設看設定的 test.race）
   -short  -v  -count <n>  -run <樣式>  -pkg <樣式>
+  -coverprofile <路徑>  單趟輸出 Go 測試覆蓋率（自動帶 -covermode=atomic）
   -no-lint           跳過 gofmt 與 go vet
   -go / -npm         只跑其中一邊
 

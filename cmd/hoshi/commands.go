@@ -151,6 +151,7 @@ func cmdTest(ctx context.Context, args []string) error {
 	fs.StringVar(&opts.Run, "run", "", "go test -run 的樣式")
 	fs.StringVar(&opts.Packages, "pkg", "", "限定套件範圍")
 	fs.IntVar(&opts.Count, "count", 1, "go test -count")
+	fs.StringVar(&opts.CoverProfile, "coverprofile", "", "寫出 Go 測試覆蓋率檔案（使用 -covermode=atomic）")
 	fs.BoolVar(&opts.OnlyGo, "go", false, "只跑後端")
 	fs.BoolVar(&opts.OnlyNpm, "npm", false, "只跑前端")
 	if err := fs.Parse(args); err != nil {
@@ -162,6 +163,16 @@ func cmdTest(ctx context.Context, args []string) error {
 	}
 	if opts.OnlyGo && opts.OnlyNpm {
 		return fmt.Errorf("-go 與 -npm 同時給，等於沒有限定")
+	}
+	if opts.CoverProfile != "" && opts.OnlyNpm {
+		return fmt.Errorf("-coverprofile 不能與 -npm 同時給")
+	}
+	if opts.CoverProfile != "" && !filepath.IsAbs(opts.CoverProfile) {
+		abs, err := filepath.Abs(opts.CoverProfile)
+		if err != nil {
+			return fmt.Errorf("解析 -coverprofile 路徑失敗：%w", err)
+		}
+		opts.CoverProfile = abs
 	}
 
 	cfg, p, err := common.load()
