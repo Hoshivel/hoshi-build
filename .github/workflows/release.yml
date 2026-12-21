@@ -34,6 +34,13 @@ jobs:
         with:
           go-version-file: go.mod
 
+      - name: 避免 Go 5 日快取自動清空還原之 GOCACHE
+        run: |
+          gocache="$(go env GOCACHE)"
+          if [ -d "${gocache}" ]; then
+            printf '%s\n' "$(date +%s)" > "${gocache}/trim.txt"
+          fi
+
       # 先驗再釋出：沒跑過測試的產物不該掛上 release 頁面。
       - name: hoshi test
         run: go run ./cmd/hoshi test
