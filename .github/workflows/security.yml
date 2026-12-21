@@ -111,6 +111,14 @@ jobs:
         with:
           go-version-file: go.mod
 
+      - name: 避免 Go 5 日快取自動清空還原之 GOCACHE
+        if: matrix.language == 'go'
+        run: |
+          gocache="$(go env GOCACHE)"
+          if [ -d "${gocache}" ]; then
+            printf '%s\n' "$(date +%s)" > "${gocache}/trim.txt"
+          fi
+
       - name: 初始化 CodeQL
         uses: github/codeql-action/init@915412ff23e8b7659517e607487dbeae018f2934 # v4.39.5
         with:
@@ -172,6 +180,13 @@ jobs:
           # 沒有任何可以動的東西。用最新穩定版問的才是有用的那個問題——
           # **以我們真的會拿去建置的工具鏈來看，這份程式碼還走得到什麼漏洞。**
           go-version: stable
+
+      - name: 避免 Go 5 日快取自動清空還原之 GOCACHE
+        run: |
+          gocache="$(go env GOCACHE)"
+          if [ -d "${gocache}" ]; then
+            printf '%s\n' "$(date +%s)" > "${gocache}/trim.txt"
+          fi
 
       - name: 安裝 govulncheck
         run: go install golang.org/x/vuln/cmd/govulncheck@latest

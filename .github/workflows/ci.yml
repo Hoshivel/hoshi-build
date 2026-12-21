@@ -49,6 +49,13 @@ jobs:
           # 遲早只有一個會被更新。
           go-version-file: go.mod
 
+      - name: 避免 Go 5 日快取自動清空還原之 GOCACHE
+        run: |
+          gocache="$(go env GOCACHE)"
+          if [ -d "${gocache}" ]; then
+            printf '%s\n' "$(date +%s)" > "${gocache}/trim.txt"
+          fi
+
       # 自舉其一：本工具測試它自己並同趟產出覆蓋率報告。
       # gofmt -l → go vet → go build → go test -race -covermode=atomic -coverprofile=coverage.out，第一個失敗就停。
       - name: hoshi test
@@ -142,6 +149,16 @@ jobs:
         with:
           go-version-file: go.mod
 
+      - name: 避免 Go 5 日快取自動清空還原之 GOCACHE
+        shell: pwsh
+        run: |
+          $gocache = go env GOCACHE
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          $gocache = "$gocache".Trim()
+          if ($gocache -and (Test-Path -LiteralPath $gocache -PathType Container)) {
+            [DateTimeOffset]::UtcNow.ToUnixTimeSeconds().ToString() | Set-Content -NoNewline -LiteralPath (Join-Path $gocache 'trim.txt')
+          }
+
       - run: go build ./...
 
       - run: go vet ./...
@@ -188,6 +205,13 @@ jobs:
         with:
           go-version-file: go.mod
 
+      - name: 避免 Go 5 日快取自動清空還原之 GOCACHE
+        run: |
+          gocache="$(go env GOCACHE)"
+          if [ -d "${gocache}" ]; then
+            printf '%s\n' "$(date +%s)" > "${gocache}/trim.txt"
+          fi
+
       - run: go build ./...
 
       - run: go vet ./...
@@ -206,6 +230,13 @@ jobs:
       - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
         with:
           go-version-file: go.mod
+
+      - name: 避免 Go 5 日快取自動清空還原之 GOCACHE
+        run: |
+          gocache="$(go env GOCACHE)"
+          if [ -d "${gocache}" ]; then
+            printf '%s\n' "$(date +%s)" > "${gocache}/trim.txt"
+          fi
 
       - run: go build ./...
 
