@@ -290,5 +290,3 @@ jobs:
       # CodeQL 在**私有倉庫**要讀本次 run 的資訊，少了它掃描全成功、
       # job 卻以 `Resource not accessible by integration` 收場。
       actions: read
-    # 掃描要建置本倉庫，而建置可能需要 HOSHIVEL_CI_TOKEN（私有 module）。
-    secrets: inherit
